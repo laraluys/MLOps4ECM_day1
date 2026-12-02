@@ -1,14 +1,13 @@
 import torch
 import optuna
-from datetime import datetime
 import os
 import mlflow
 import numpy as np
-import torch.nn as nn 
 import optuna
+from typing import Any, Dict, List, Optional
 from torcheval.metrics import BinaryAccuracy
 
-def save_best_model(best_acc, best_loss, best_weights, trial:optuna.Trial):
+def save_best_model(best_acc: Any, best_loss: float, best_weights: Optional[Dict[str, Any]], trial: optuna.trial.Trial) -> None:
         """Save the weights of the best model, together with the encoder"""
 
         save_dir = "model_params/" 
@@ -16,7 +15,8 @@ def save_best_model(best_acc, best_loss, best_weights, trial:optuna.Trial):
         torch.save(best_weights, os.path.join(save_dir, '{}-{:.4f}-full_model.pth'.format(trial._trial_id, best_loss)))
                    
 
-def train_model(model, train_dataset, val_dataset, n_epochs, device, learning_rate, trial):
+def train_model(model: Any, train_dataset: Any, val_dataset: Any, n_epochs: int,
+                device: torch.device, learning_rate: float, trial: Optional[optuna.trial.Trial]) -> tuple[Any, Dict[str, List[float]]]:
     """Train the given model on the train dataset and evaluate on the val dataset"""
 
     # set optimizer and learning rate
@@ -106,10 +106,9 @@ def train_model(model, train_dataset, val_dataset, n_epochs, device, learning_ra
             best_weights = model.state_dict()
 
         # optuna prune trial
-        if trial != None: 
-            trial.report(val_loss, epoch)
-            if trial.should_prune():
-                raise optuna.exceptions.TrialPruned()
+        trial.report(val_loss, epoch)
+        if trial.should_prune():
+            raise optuna.exceptions.TrialPruned()
 
         # save loss and accuracy functions
         history['train_loss'].append(train_loss)

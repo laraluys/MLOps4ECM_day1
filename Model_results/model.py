@@ -1,8 +1,10 @@
+import torch
 import torch.nn as nn
+from typing import Any, Dict
 
 class NN_model(nn.Module):
-    def __init__(self, model_params):
-        
+    def __init__(self, model_params: Dict[str, Any]) -> None:
+
         super(NN_model, self).__init__()
         self.seq_len = 9 # 9 input values in dataset
         self.criterion = nn.BCELoss()
@@ -24,7 +26,7 @@ class NN_model(nn.Module):
         self.module_list.append(nn.Sigmoid()) # value has to be between 0 and 1
         
 
-    def forward(self, input_tensor):
+    def forward(self, input_tensor: torch.Tensor) -> torch.Tensor:
         x = self.module_list[0](input_tensor)
         for i in range(1, len(self.module_list)):
             x = self.module_list[i](x)

@@ -5,7 +5,10 @@
 /Model_results/data/
 /Monitoring_results/dataset/
 /environment
+/venv
 
+/mlartifacts/*
+mlflow.db
 /Model_results/mlruns/
 /Model/model_params/
 /Model_results/mlartifacts/

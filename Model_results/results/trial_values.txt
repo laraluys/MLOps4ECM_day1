@@ -6,3 +6,55 @@
 0-{'n_layers': 5, 'learning_rate': 0.00019895456770105605, 'hidden_dim_0': 42, 'hidden_dim_1': 52, 'hidden_dim_2': 17, 'hidden_dim_3': 11, 'hidden_dim_4': 49} 2025-05-27_15-32-02 0.6571688413619995
 1-{'n_layers': 6, 'learning_rate': 0.0004668196656874909, 'hidden_dim_0': 73, 'hidden_dim_1': 67, 'hidden_dim_2': 88, 'hidden_dim_3': 15, 'hidden_dim_4': 29, 'hidden_dim_5': 86} 2025-05-27_15-32-19 0.6684870143731435
 2-{'n_layers': 6, 'learning_rate': 0.00048820714423209436, 'hidden_dim_0': 18, 'hidden_dim_1': 79, 'hidden_dim_2': 60, 'hidden_dim_3': 33, 'hidden_dim_4': 2, 'hidden_dim_5': 33} 2025-05-27_15-32-35 0.6851808627446493
+0-{'n_layers': 4, 'learning_rate': 0.0004125804446992134, 'hidden_dim_0': 69, 'hidden_dim_1': 52, 'hidden_dim_2': 40, 'hidden_dim_3': 38} 2026-11-30_14-23-04 0.6804406841595968
+1-{'n_layers': 3, 'learning_rate': 1.0012520851771584e-05, 'hidden_dim_0': 75, 'hidden_dim_1': 43, 'hidden_dim_2': 70} 2026-11-30_14-23-13 0.6711997071901957
+2-{'n_layers': 5, 'learning_rate': 0.0004563190172774029, 'hidden_dim_0': 13, 'hidden_dim_1': 96, 'hidden_dim_2': 95, 'hidden_dim_3': 41, 'hidden_dim_4': 58} 2026-11-30_14-23-26 0.6674745241800945
+0-{'n_layers': 7, 'learning_rate': 0.0004944684029658014, 'hidden_dim_0': 70, 'hidden_dim_1': 97, 'hidden_dim_2': 89, 'hidden_dim_3': 90, 'hidden_dim_4': 97, 'hidden_dim_5': 12, 'hidden_dim_6': 5} 2026-11-30_14-31-44 0.6599248031775157
+1-{'n_layers': 7, 'learning_rate': 0.00032018287850842754, 'hidden_dim_0': 55, 'hidden_dim_1': 12, 'hidden_dim_2': 51, 'hidden_dim_3': 12, 'hidden_dim_4': 76, 'hidden_dim_5': 27, 'hidden_dim_6': 64} 2026-11-30_14-31-54 0.6369861483573913
+2-{'n_layers': 6, 'learning_rate': 0.0002712600370316966, 'hidden_dim_0': 23, 'hidden_dim_1': 52, 'hidden_dim_2': 30, 'hidden_dim_3': 9, 'hidden_dim_4': 51, 'hidden_dim_5': 51} 2026-11-30_14-32-03 0.6851261854171753
+0-{'n_layers': 9, 'learning_rate': 5.388146363271866e-05, 'hidden_dim_0': 83, 'hidden_dim_1': 17, 'hidden_dim_2': 39, 'hidden_dim_3': 12, 'hidden_dim_4': 48, 'hidden_dim_5': 67, 'hidden_dim_6': 21, 'hidden_dim_7': 13, 'hidden_dim_8': 21} 2026-11-30_14-34-54 0.6931096156438191
+1-{'n_layers': 10, 'learning_rate': 0.00019187763810584547, 'hidden_dim_0': 68, 'hidden_dim_1': 74, 'hidden_dim_2': 25, 'hidden_dim_3': 80, 'hidden_dim_4': 56, 'hidden_dim_5': 70, 'hidden_dim_6': 70, 'hidden_dim_7': 31, 'hidden_dim_8': 57, 'hidden_dim_9': 64} 2026-11-30_14-35-11 0.6201988299687703
+2-{'n_layers': 4, 'learning_rate': 8.13730299707271e-05, 'hidden_dim_0': 39, 'hidden_dim_1': 68, 'hidden_dim_2': 3, 'hidden_dim_3': 41} 2026-11-30_14-35-19 0.6693699280420939
+3-{'n_layers': 8, 'learning_rate': 6.767461604181598e-05, 'hidden_dim_0': 35, 'hidden_dim_1': 67, 'hidden_dim_2': 78, 'hidden_dim_3': 86, 'hidden_dim_4': 80, 'hidden_dim_5': 95, 'hidden_dim_6': 31, 'hidden_dim_7': 80} 2026-11-30_14-35-34 0.6023649593194326
+4-{'n_layers': 7, 'learning_rate': 0.00027340941536841974, 'hidden_dim_0': 20, 'hidden_dim_1': 37, 'hidden_dim_2': 36, 'hidden_dim_3': 91, 'hidden_dim_4': 33, 'hidden_dim_5': 93, 'hidden_dim_6': 29} 2026-11-30_14-35-46 0.6482050021489462
+8-{'n_layers': 4, 'learning_rate': 0.0004937794088243927, 'hidden_dim_0': 41, 'hidden_dim_1': 90, 'hidden_dim_2': 91, 'hidden_dim_3': 58} 2026-11-30_14-36-00 0.60789395570755
+9-{'n_layers': 3, 'learning_rate': 0.00023699202063833173, 'hidden_dim_0': 52, 'hidden_dim_1': 90, 'hidden_dim_2': 81} 2026-11-30_14-36-09 0.6074334641297658
+14-{'n_layers': 6, 'learning_rate': 0.0002590198867198908, 'hidden_dim_0': 69, 'hidden_dim_1': 60, 'hidden_dim_2': 69, 'hidden_dim_3': 52, 'hidden_dim_4': 71, 'hidden_dim_5': 38} 2026-11-30_14-36-28 0.5861278235912323
+0-{'n_layers': 3, 'learning_rate': 0.00015872436367920327, 'hidden_dim_0': 15, 'hidden_dim_1': 59, 'hidden_dim_2': 60} 2026-11-30_14-37-09 0.660273011525472
+1-{'n_layers': 6, 'learning_rate': 0.0004565777726943771, 'hidden_dim_0': 95, 'hidden_dim_1': 27, 'hidden_dim_2': 95, 'hidden_dim_3': 85, 'hidden_dim_4': 50, 'hidden_dim_5': 18} 2026-11-30_14-37-20 0.61411554813385
+2-{'n_layers': 10, 'learning_rate': 0.0001583707690621515, 'hidden_dim_0': 71, 'hidden_dim_1': 14, 'hidden_dim_2': 58, 'hidden_dim_3': 53, 'hidden_dim_4': 59, 'hidden_dim_5': 37, 'hidden_dim_6': 91, 'hidden_dim_7': 24, 'hidden_dim_8': 21, 'hidden_dim_9': 48} 2026-11-30_14-37-33 0.6526651422182719
+3-{'n_layers': 2, 'learning_rate': 0.0003838230794911346, 'hidden_dim_0': 65, 'hidden_dim_1': 71} 2026-11-30_14-37-40 0.6509055972099305
+4-{'n_layers': 3, 'learning_rate': 0.0004973040727070952, 'hidden_dim_0': 14, 'hidden_dim_1': 74, 'hidden_dim_2': 85} 2026-11-30_14-37-47 0.5857840657234192
+9-{'n_layers': 3, 'learning_rate': 0.0004655846487329959, 'hidden_dim_0': 57, 'hidden_dim_1': 90, 'hidden_dim_2': 29} 2026-11-30_14-38-04 0.6332710087299347
+11-{'n_layers': 7, 'learning_rate': 0.00033311043183728784, 'hidden_dim_0': 96, 'hidden_dim_1': 44, 'hidden_dim_2': 99, 'hidden_dim_3': 98, 'hidden_dim_4': 31, 'hidden_dim_5': 4, 'hidden_dim_6': 9} 2026-11-30_14-38-18 0.5967924286921819
+0-{'n_layers': 3, 'learning_rate': 0.00015692180317475717, 'hidden_dim_0': 12, 'hidden_dim_1': 37, 'hidden_dim_2': 21} 2026-11-30_14-41-34 0.6326603849728902
+1-{'n_layers': 4, 'learning_rate': 2.1534121908611404e-05, 'hidden_dim_0': 96, 'hidden_dim_1': 55, 'hidden_dim_2': 52, 'hidden_dim_3': 9} 2026-11-30_14-41-42 0.6807783802350362
+2-{'n_layers': 5, 'learning_rate': 0.00025999979263235967, 'hidden_dim_0': 43, 'hidden_dim_1': 97, 'hidden_dim_2': 30, 'hidden_dim_3': 63, 'hidden_dim_4': 68} 2026-11-30_14-41-52 0.6888998369375865
+3-{'n_layers': 3, 'learning_rate': 0.00040414048275734223, 'hidden_dim_0': 23, 'hidden_dim_1': 32, 'hidden_dim_2': 28} 2026-11-30_14-41-58 0.6287245949109396
+4-{'n_layers': 4, 'learning_rate': 0.0004123564815043046, 'hidden_dim_0': 98, 'hidden_dim_1': 95, 'hidden_dim_2': 41, 'hidden_dim_3': 72} 2026-11-30_14-42-10 0.6708064436912536
+5-{'n_layers': 8, 'learning_rate': 8.013693675027795e-05, 'hidden_dim_0': 63, 'hidden_dim_1': 42, 'hidden_dim_2': 71, 'hidden_dim_3': 25, 'hidden_dim_4': 34, 'hidden_dim_5': 38, 'hidden_dim_6': 25, 'hidden_dim_7': 24} 2026-11-30_14-42-21 0.6706617911656697
+6-{'n_layers': 5, 'learning_rate': 0.0004827654158060073, 'hidden_dim_0': 13, 'hidden_dim_1': 16, 'hidden_dim_2': 23, 'hidden_dim_3': 68, 'hidden_dim_4': 47} 2026-11-30_14-42-29 0.6183055420716603
+9-{'n_layers': 2, 'learning_rate': 0.000217227233735047, 'hidden_dim_0': 47, 'hidden_dim_1': 36} 2026-11-30_14-42-37 0.6355259021123251
+11-{'n_layers': 7, 'learning_rate': 0.0003775577030527122, 'hidden_dim_0': 24, 'hidden_dim_1': 8, 'hidden_dim_2': 15, 'hidden_dim_3': 41, 'hidden_dim_4': 95, 'hidden_dim_5': 98, 'hidden_dim_6': 3} 2026-11-30_14-42-55 0.6208204209804535
+17-{'n_layers': 5, 'learning_rate': 0.0003365845237141915, 'hidden_dim_0': 33, 'hidden_dim_1': 24, 'hidden_dim_2': 68, 'hidden_dim_3': 55, 'hidden_dim_4': 15} 2026-11-30_14-43-18 0.6148849964141846
+32-{'n_layers': 3, 'learning_rate': 0.00041617111844578347, 'hidden_dim_0': 15, 'hidden_dim_1': 31, 'hidden_dim_2': 20} 2026-11-30_14-43-49 0.6095900774002075
+36-{'n_layers': 2, 'learning_rate': 0.0002747265523298653, 'hidden_dim_0': 47, 'hidden_dim_1': 37} 2026-11-30_14-43-58 0.6097128788630167
+95-{'n_layers': 5, 'learning_rate': 0.0004189457528173151, 'hidden_dim_0': 46, 'hidden_dim_1': 60, 'hidden_dim_2': 23, 'hidden_dim_3': 76, 'hidden_dim_4': 53} 2026-11-30_14-45-11 0.6079734663168589
+96-{'n_layers': 6, 'learning_rate': 0.0002267198807825147, 'hidden_dim_0': 45, 'hidden_dim_1': 49, 'hidden_dim_2': 23, 'hidden_dim_3': 92, 'hidden_dim_4': 94, 'hidden_dim_5': 42} 2026-11-30_14-45-22 0.5784971276919048
+99-{'n_layers': 5, 'learning_rate': 0.00022579804657776986, 'hidden_dim_0': 45, 'hidden_dim_1': 61, 'hidden_dim_2': 14, 'hidden_dim_3': 78, 'hidden_dim_4': 98} 2026-11-30_14-45-34 0.6100300927956899
+0-{'n_layers': 4, 'learning_rate': 0.00036570524358790107, 'hidden_dim_0': 13, 'hidden_dim_1': 62, 'hidden_dim_2': 21, 'hidden_dim_3': 75} 2026-11-30_15-00-00 0.6401734153429667
+1-{'n_layers': 9, 'learning_rate': 0.000492350750275167, 'hidden_dim_0': 7, 'hidden_dim_1': 72, 'hidden_dim_2': 18, 'hidden_dim_3': 34, 'hidden_dim_4': 97, 'hidden_dim_5': 89, 'hidden_dim_6': 45, 'hidden_dim_7': 94, 'hidden_dim_8': 13} 2026-11-30_15-00-16 0.61165798107783
+2-{'n_layers': 8, 'learning_rate': 0.00030988762655080246, 'hidden_dim_0': 4, 'hidden_dim_1': 41, 'hidden_dim_2': 16, 'hidden_dim_3': 57, 'hidden_dim_4': 37, 'hidden_dim_5': 95, 'hidden_dim_6': 83, 'hidden_dim_7': 46} 2026-11-30_15-00-31 0.6374270955721537
+3-{'n_layers': 3, 'learning_rate': 0.00034904461733993917, 'hidden_dim_0': 70, 'hidden_dim_1': 71, 'hidden_dim_2': 46} 2026-11-30_15-00-40 0.6180433293183645
+4-{'n_layers': 8, 'learning_rate': 0.00028060914104044226, 'hidden_dim_0': 43, 'hidden_dim_1': 36, 'hidden_dim_2': 65, 'hidden_dim_3': 71, 'hidden_dim_4': 45, 'hidden_dim_5': 47, 'hidden_dim_6': 82, 'hidden_dim_7': 92} 2026-11-30_15-00-56 0.6526962320009867
+5-{'n_layers': 5, 'learning_rate': 0.00027124318497307484, 'hidden_dim_0': 54, 'hidden_dim_1': 25, 'hidden_dim_2': 49, 'hidden_dim_3': 69, 'hidden_dim_4': 15} 2026-11-30_15-01-07 0.598801213502884
+18-{'n_layers': 7, 'learning_rate': 0.0004373510655952398, 'hidden_dim_0': 41, 'hidden_dim_1': 30, 'hidden_dim_2': 56, 'hidden_dim_3': 81, 'hidden_dim_4': 95, 'hidden_dim_5': 30, 'hidden_dim_6': 58} 2026-11-30_15-01-47 0.6146181941032409
+20-{'n_layers': 2, 'learning_rate': 0.0002942946219107425, 'hidden_dim_0': 57, 'hidden_dim_1': 84} 2026-11-30_15-01-57 0.5740457773208618
+23-{'n_layers': 3, 'learning_rate': 0.00031306862614220135, 'hidden_dim_0': 23, 'hidden_dim_1': 84, 'hidden_dim_2': 51} 2026-11-30_15-02-07 0.5418277045090993
+27-{'n_layers': 3, 'learning_rate': 0.0003812800143848562, 'hidden_dim_0': 23, 'hidden_dim_1': 93, 'hidden_dim_2': 62} 2026-11-30_15-02-21 0.5870654702186584
+29-{'n_layers': 2, 'learning_rate': 0.0003881516118134408, 'hidden_dim_0': 23, 'hidden_dim_1': 92} 2026-11-30_15-02-34 0.5894635399182637
+50-{'n_layers': 5, 'learning_rate': 0.0004741547596528533, 'hidden_dim_0': 46, 'hidden_dim_1': 23, 'hidden_dim_2': 53, 'hidden_dim_3': 76, 'hidden_dim_4': 59} 2026-11-30_15-03-25 0.5671958446502685
+51-{'n_layers': 5, 'learning_rate': 0.00048083994051390574, 'hidden_dim_0': 50, 'hidden_dim_1': 21, 'hidden_dim_2': 48, 'hidden_dim_3': 75, 'hidden_dim_4': 61} 2026-11-30_15-03-35 0.5714033623536428
+79-{'n_layers': 4, 'learning_rate': 0.0002496830920201737, 'hidden_dim_0': 54, 'hidden_dim_1': 95, 'hidden_dim_2': 44, 'hidden_dim_3': 17} 2026-11-30_15-04-28 0.5942045172055562
+86-{'n_layers': 3, 'learning_rate': 0.0004309339869108011, 'hidden_dim_0': 74, 'hidden_dim_1': 97, 'hidden_dim_2': 32} 2026-11-30_15-04-44 0.5653516232967377
+94-{'n_layers': 5, 'learning_rate': 0.0004894924651518369, 'hidden_dim_0': 57, 'hidden_dim_1': 28, 'hidden_dim_2': 49, 'hidden_dim_3': 60, 'hidden_dim_4': 8} 2026-11-30_15-05-00 0.5629100779692332
