@@ -128,4 +128,4 @@ dvc remote modify --local myremote password mypassword </br>
 </code>
 
 # Exercises
-With this information you can move on to the preprocessing_table.ipynb files to clean your dataset. When you do this, save the different versions of your dataset with dvc.
+With this information you can try DVC yourself. Change the given dataset and save the different versions of your dataset with dvc.
