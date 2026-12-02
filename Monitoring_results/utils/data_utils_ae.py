@@ -4,6 +4,8 @@ import pandas as pd
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
 
 def split_in_sequences(data, seq_len):
     """Split a full dataframe into sections of length seq_len.
