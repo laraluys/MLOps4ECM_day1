@@ -1,3 +1,0 @@
-# Monitoring exercises
-
-With these exercises you will learn how to monitor your machine learning model and device. First learn how to monitor your model using Evidently in the Evidently.ipynb file. After that you can learn how to monitor your data with the use of an autoencoder in the autoencoder.ipynb file. Lastly, you can experiment with DDM and ADWIN from the frouros library in the frouros.ipynb file.
