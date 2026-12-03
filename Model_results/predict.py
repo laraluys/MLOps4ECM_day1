@@ -1,7 +1,8 @@
 from tqdm import tqdm
+from typing import Any, Dict, List
 from torcheval.metrics import BinaryAccuracy
 
-def evaluate_model(model, test_dataset):
+def evaluate_model(model: Any, test_dataset: Any) -> Dict[str, List[float]]:
     """Train the given model on the train dataset and evaluate on the val dataset"""
 
     criterion = model.criterion
@@ -9,7 +10,7 @@ def evaluate_model(model, test_dataset):
     # set comparison values
     history = dict(test_loss=[], test_acc=[])
     
-    # train the model. Run the model on the inputs, calculate the losses, do backpropagation
+    # Run the model on the inputs, calculate the accuracies
 
     for inputs, labels in tqdm(test_dataset):
         # prepare data and evaluate model

@@ -8,34 +8,18 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple, Union
 from data_utils import Data_utils
 from model import NN_model
 from train import train_model
 from predict import evaluate_model
 
-def champion_callback(study, frozen_trial):
-    winner = study.user_attrs.get("winner", None)
-
-    if study.best_value and winner != study.best_value:
-        study.set_user_attr("winner", study.best_value)
-        if winner:
-            improvement_percent = (abs(winner - study.best_value) / study.best_value) * 100
-            print(
-                f"Trial {frozen_trial.number} achieved value: {frozen_trial.value} with "
-                f"{improvement_percent: .4f}% improvement"
-            )
-        else:
-            print(f"Initial trial {frozen_trial.number} achieved value: {frozen_trial.value}")
-
-
-# @task(name="DEVICE", retries=0, retry_delay_seconds=15)
-def device_allocation():
+def device_allocation() -> torch.device:
     """Allocate device to cuda if it is available, otherwise allocate to CPU"""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     return device
 
-# @task(name="LOAD_DATA", retries=0, retry_delay_seconds=15)
-def data(batch_size):
+def data(batch_size: int) -> Data_utils:
     print("load and prepare the datasets")
 
     data = Data_utils()
@@ -44,25 +28,24 @@ def data(batch_size):
 
     return data
 
-def train(model, device, train_data, val_data, train_params, trial):
-    """ Put model to the device and train it"""
+def train(model: NN_model, device: torch.device, train_data: Any, val_data: Any,
+          train_params: Dict[str, Any], trial: Optional[optuna.trial.Trial]) -> Tuple[NN_model, Dict[str, List[float]]]:
+    """ Put model on the device and train it"""
     model = model.to(device)
     model, history = train_model(model, train_data, val_data, train_params["epochs"], device, train_params["learning_rate"], trial)
     return model, history
 
-def predict(model, test_data):
+def predict(model: NN_model, test_data: Any) -> Dict[str, List[float]]:
     results = evaluate_model(model, test_data)
     return results
 
-
-# @task(name="EVAL", retries=0, retry_delay_seconds=15)
-def eval(model, infer_data, device, batch_size):
+def eval(model: NN_model, infer_data: Any, device: torch.device, batch_size: int) -> Tuple[Any, Any, Any, Any]:
     """Run the model on the given inference data (test, drifted, ...)"""
     model = model.to(device)
     predictions, losses, accuracies, true = predict(model, infer_data, device, batch_size)
     return predictions, losses, accuracies, true
 
-def save_trial(trial:optuna.trial.Trial, objective):
+def save_trial(trial: optuna.trial.Trial, objective: Union[float, str]) -> None:
     number = str(trial.number)
     text = str(trial.params)
     now = datetime.now()
@@ -70,7 +53,7 @@ def save_trial(trial:optuna.trial.Trial, objective):
     with open("results/trial_values.txt", "a") as f:
         f.write(str(number) + "-" + str(text) + " " + str(current_time) + " " + str(objective) + '\n')
 
-def plot_losses(history, results):
+def plot_losses(history: Dict[str, List[float]], results: Dict[str, List[float]]) -> None:
     fig, axs = plt.subplots(2,2)
 
     axs[0][0].plot(history["train_loss"], label='train')
@@ -102,11 +85,10 @@ def plot_losses(history, results):
 
     now = datetime.now()
     current_time = now.strftime("%Y-%m-%d_%H-%M-%S")
-    # fig.savefig("models/graphs/input_vs_output/" + str(model_name) + "_" + str(type_layers) + "/curves_" + current_time + "_" + str(model_name) + "_" + str(type_layers) +  ".jpg")
     fig.savefig("results/graphs/curves_" + current_time +  ".jpg")
     plt.close(fig)
 
-def hyper_tune_flow(trial:optuna.trial):
+def hyper_tune_flow(trial: optuna.trial.Trial) -> float:
     mlflow.pytorch.autolog(disable=True)
     with mlflow.start_run(nested=True, log_system_metrics=False):
         # fixed variables
@@ -114,7 +96,7 @@ def hyper_tune_flow(trial:optuna.trial):
         epochs = 50
         batch_size = 8
             
-        # dynamic varibales, chosen by optuna
+        # dynamic variables, chosen by optuna
         n_layers = trial.suggest_int("n_layers", 2, 10)  
         learning_rate = trial.suggest_float("learning_rate", 0.00001, 0.0005)
         dimensions = []
@@ -159,7 +141,7 @@ def hyper_tune_flow(trial:optuna.trial):
             raise optuna.exceptions.TrialPruned()
     return best_val   
 
-def get_or_create_experiment(experiment_name:str):
+def get_or_create_experiment(experiment_name: str) -> str:
     if experiment := mlflow.get_experiment_by_name(experiment_name):
       return experiment.experiment_id
     else:
@@ -167,18 +149,19 @@ def get_or_create_experiment(experiment_name:str):
 
 
 if __name__ == '__main__':
-    mlflow.set_tracking_uri(uri="http://127.0.0.1:8080")
-    # mlflow.set_tracking_uri(uri="http://0.0.0.0:8080") (via ssh)
-    exp_id = get_or_create_experiment("MLOps4ECM")
+    mlflow.set_tracking_uri(uri="http://127.0.0.1:5000")
+    # mlflow.set_tracking_uri(uri="http://0.0.0.0:5000") (via ssh)
+    exp_id = get_or_create_experiment("MLOps")
     mlflow.set_experiment(experiment_id=exp_id)
     with mlflow.start_run(experiment_id=exp_id, run_name="Neural_Network", nested=True):
         study_name = "Neural_Network"
         study = optuna.create_study(
             study_name=study_name,
             direction="minimize", 
-            sampler = optuna.samplers.TPESampler()
+            sampler = optuna.samplers.TPESampler(),
+            pruner= optuna.pruners.MedianPruner(n_startup_trials=5, n_warmup_steps=5, interval_steps=2)
             )
-        study.optimize(hyper_tune_flow, n_trials=3, callbacks=[champion_callback] )
+        study.optimize(hyper_tune_flow, n_trials=100 )
         best_trial = study.best_trial
         best_params = {}
         dimensions = []
@@ -192,11 +175,11 @@ if __name__ == '__main__':
         best_params["dimensions"] = dimensions
         mlflow.log_metric("best_loss", study.best_value)
         mlflow.log_params(study.best_params)
-        fig1 = optuna.visualization.matplotlib.plot_optimization_history(study)
-        fig2 = optuna.visualization.matplotlib.plot_param_importances(study)
+        fig1 = optuna.visualization.plot_optimization_history(study)
+        fig2 = optuna.visualization.plot_param_importances(study)
 
-        mlflow.log_figure(figure=fig1.figure, artifact_file="optimization_history.png")
-        mlflow.log_figure(figure=fig2.figure, artifact_file="parameter_importance.png")
+        mlflow.log_figure(figure=fig1, artifact_file="optimization_history.html")
+        mlflow.log_figure(figure=fig2, artifact_file="parameter_importance.html")
         save_dir = "model_params/" 
 
         model = NN_model(best_params)

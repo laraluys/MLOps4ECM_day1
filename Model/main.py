@@ -1,22 +1,22 @@
 import torch
 import os
-import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 from datetime import datetime
+from typing import Any, Dict, List, Tuple
 from data_utils import Data_utils
 from model import NN_model
 from train import train_model
 from predict import evaluate_model
 
-def device_allocation():
+def device_allocation() -> torch.device:
     """Allocate device to cuda if it is available, otherwise allocate to CPU"""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     return device
 
-def data(batch_size):
+def data(batch_size: int) -> Data_utils:
     print("load and prepare the datasets")
 
     data = Data_utils()
@@ -25,17 +25,18 @@ def data(batch_size):
 
     return data
 
-def train(model, device, train_data, val_data, train_params):
+def train(model: NN_model, device: torch.device, train_data: Any, val_data: Any,
+          train_params: Dict[str, Any]) -> Tuple[NN_model, Dict[str, List[float]]]:
     """ Put model to the device and train it"""
     model = model.to(device)
     model, history = train_model(model, train_data, val_data, train_params["epochs"], device, train_params["learning_rate"])
     return model, history
 
-def predict(model, test_data, device):
+def predict(model: NN_model, test_data: Any, device: torch.device) -> Dict[str, List[float]]:
     results = evaluate_model(model, test_data, device)
     return results
 
-def plot_losses(history, results):
+def plot_losses(history: Dict[str, List[float]], results: Dict[str, List[float]]) -> None:
     fig, axs = plt.subplots(2,2)
 
     axs[0][0].plot(history["train_loss"], label='train')
@@ -67,11 +68,10 @@ def plot_losses(history, results):
 
     now = datetime.now()
     current_time = now.strftime("%Y-%m-%d_%H-%M-%S")
-
     fig.savefig("results/graphs/curves_" + current_time +  ".jpg")
     plt.close(fig)
 
-def hyper_tune_flow():
+def model_training_flow() -> None:
 
     device = device_allocation()
     epochs = 50
@@ -103,5 +103,5 @@ def hyper_tune_flow():
     print("best validation loss: " + str(best_val)) 
 
 if __name__ == '__main__':
-    hyper_tune_flow()
+    model_training_flow()
         

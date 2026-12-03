@@ -2,33 +2,27 @@
 
 ## Introduction
 
-Versioning is an important aspect of MLOps this for reproducibility of mistakes or when something happens and you have to go back to a previous version to get your code to work again. However this does not only apply to code. Your machine learning models and their data also needs to be versioned. Knowing which different forms your data has had and for which machine learning model they were used, can be very useful. Therefore it is important to have a data versioning system in place. You could try to do this with Git but Git is not really made to store large data files or a large number of images. One of the easiest ways to solve this problem is with the use of Data Version Control or [DVC](https://dvc.org/). DVC is an open-source data versioning tool which kind of works like an extension of Git. It allows you to keep track of the different dataset versions and link them to your Git repository. It also works in a similar way to Git, with simple command line commands.
-
-</br>
+Versioning is an important aspect of MLOps. It is needed for reproducibility of mistakes or when something happens and you have to revert back to a previous version to get your code to work again. However this does not only apply to code. Your machine learning models and their data also needs to be versioned. Knowing which different forms your data has had and for which machine learning model they were used, can be very useful. Therefore, it is important to have a data versioning system in place. You could try to do this with Git but Git is not really made to store large data files or a large number of images. One of the easiest ways to solve this problem is with the use of Data Version Control or [DVC](https://dvc.org/). DVC is an open-source data versioning tool which kind of works like an extension of Git. It allows you to keep track of the different dataset versions and link them to your Git repository. It also works in a similar way to Git, with simple command line commands.
 
 ## Initialization
-First, you have to work in a Git repository. You can create one with the following command.
-</br>
+First, you have to work in a Git repository. You can create one with the following command.<br>
 <code>
 git init
-</code>
-</br></br>
-Similarly, you then can create a DVC repository.
-</br>
+</code><br>
+Similarly, you then can create a DVC repository.<br>
 <code>
 dvc init
-</code>
-</br></br>
-This creates several files in a .dvc folder your current directory:
+</code></br>
+This creates several files in a .dvc folder under your current directory:
 
 <img src="images/DVC_files_1.png" width="150" height="150" />
 
-The first one is a .gitignore file. In this file you add the DVC info you do not want in your Git repository. The second more important file is the config file. Here you will write all specific DVC configuration. </br></br>
+The first one is a .gitignore file. This file includes the DVC info you do not want in your Git repository. The second more important file is the config file. Here you will write all specific DVC configuration. <br>
 <img src="images/DVC_files_2.png" width="700"/>
 
 ## Adding data to your repository
 
-In your current repository there should already be three datasets which you have explored but not edited yet. The first step is to add these datasets to your DVC repository. this can be done using the following command.
+In your current repository there should already be a dataset. The first step is to add the dataset to your DVC repository. this can be done using the following command.
 </br>
 <code>
 dvc add <i>path/to/data</i>
@@ -40,7 +34,7 @@ This path can be both a file or a directory. When this command runs it will retu
 
 As mentioned in the terminal response, there should now be an extra file in your directory which has the same name as your saved data but has a .dvc extension. 
 
-When then looking in your .dvc folder, there should now also be a file added with a specific code as name. When you take a look at this file, it should be the same your original dataset. What DVC has done here is create a copy of your original dataset and given it a specific md5 code. This code will be used to save your dataversion in Git. Right now the different versions of the dataset will be saved on your local machine. However, this can also be saved on a [seperate server, S3 bucket or even google Drive](https://dvc.org/doc/user-guide/data-management/remote-storage). 
+When you look in your .dvc folder, there should now be a file with a specific code as its name. When you take a look at this file, it should be the same as your original dataset. What DVC has done here is it created a copy of your original dataset and given it a specific md5 code. This code will be used to save your data version in Git. Right now the different versions of the dataset will be saved on your local machine. However, this can also be saved on a [separate server, S3 bucket or even google Drive](https://dvc.org/doc/user-guide/data-management/remote-storage). 
 
 The next step to actually keeping track of your different dataset versions is to add the .dvc file to your Git repository. 
 
@@ -53,7 +47,7 @@ The file that was now added to your repository will look something like this
 
 <img src="images/DVC_file_1.png" width="550"  />
 
-It contains some information about the dataset you just saved like it's size and path, but most importantly, it contains the md5-code which corresponds to the file name in your dvc cache. 
+It contains some information about the dataset you just saved like its size and path, but most importantly, it contains the md5-code which corresponds to the file name in your dvc cache. 
 
 ## Saving data changes
 
@@ -66,11 +60,11 @@ git commit -m "adding changed dataset"
 </code>
 </br></br>
 
-Now you will see that if you look at the dvc file of the dataset, the md5 code has been changed.
+Now you will see that the md5 code in the dvc file of the dataset has been changed.
 
 <img src="images/DVC_file_2.png" width="550"  />
 
-When you then look at your cache in the .dvc folder, you see now that there are indeed two seperate files saved there. When you click on these files you see that the first one is still the old version, and the second one is now the new version. In your working directory the only version you can find is your changed dataset file.
+When you look at your cache in the .dvc folder, you see that there are indeed two separate files saved there. If you click on these files you see that the first one is still the old version, and the second one is the new version. In your working directory the only version you can find is your changed dataset file.
 
 <img src="images/DVC_cache_comparison.png" width="450"  />
 
@@ -84,19 +78,19 @@ git checkout <i>commit name or code</i>
 (if you want to know the name of a previous commit)
 git log
 </code>
-</br></br>
-The second step is to also checkout you DVC repository.
+<br>
+The second step is to also checkout your DVC repository.
 
 <code>
 dvc checkout
 </code>
-</br></br>
+<br>
 
-When you now look at your dataset in your working directory, it should have changed to the earlier version of your dataset.
+When you look at your dataset in your working directory, it should have changed to the earlier version of your dataset.
 
-## Data on a seperate server (extra)
+## Data on a separate server (extra)
 
-Here we will show how to save the different dataset versions to a seperate server. To start we will make the remote server a seperate file with the following command.
+Here, we will show you how to save the different dataset versions to a separate server. To start we will make the remote server a separate file with the following command.
 
 <code>
 dvc remote add -d myremote path/to/server/folder
@@ -134,4 +128,4 @@ dvc remote modify --local myremote password mypassword </br>
 </code>
 
 # Exercises
-With this information you can move on to the preprocessing_images.ipynb and preprocessing_table.ipynb files to clean your datasets. When you do this, save the different versions of your dataset with dvc.
+With this information you can try DVC yourself. Change the given dataset and save the different versions of your dataset with dvc.
